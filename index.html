@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MorCherlf</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+      background: #f5f0e8;
+      color: #3d3a36;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: #2c2419;
+        color: #e8e0d4;
+      }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      gap: 40px;
+    }
+
+    .sidebar {
+      flex: 0 0 30%;
+      text-align: center;
+      padding-top: 0;
+      align-self: flex-start;
+      position: sticky;
+      top: 40px;
+    }
+
+    .main {
+      flex: 1;
+      align-self: flex-start;
+    }
+
+    .card {
+      background: #faf7f2;
+      border-radius: 4px;
+      padding: 40px 36px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.04);
+      border: 1px solid #e8e2d9;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .card {
+        background: #382e22;
+        border-color: #4a3f32;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2), 0 8px 24px rgba(0,0,0,0.15);
+      }
+    }
+
+    .avatar {
+      width: 180px;
+      height: 180px;
+      border-radius: 0;
+      margin-bottom: 20px;
+      border: none;
+    }
+
+    .name {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      margin-bottom: 6px;
+      color: #2c2419;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .name {
+        color: #e8e0d4;
+      }
+    }
+
+    .bio {
+      font-size: 15px;
+      color: #7a7166;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .bio {
+        color: #a89b8a;
+      }
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: #a89b8a;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .section-title {
+        color: #7a7166;
+      }
+    }
+
+    .links-section {
+      margin-bottom: 24px;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 4px;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.2s ease;
+      background: transparent;
+    }
+
+    .link-card:hover {
+      background: rgba(92, 77, 61, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .link-card:hover {
+        background: rgba(212, 201, 184, 0.08);
+      }
+    }
+
+    .link-icon {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #7a7166;
+      flex-shrink: 0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .link-icon {
+        color: #a89b8a;
+      }
+    }
+
+    .link-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .link-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: #3d3a36;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .link-title {
+        color: #e8e0d4;
+      }
+    }
+
+    .link-desc {
+      font-size: 13px;
+      color: #a89b8a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .link-arrow {
+      color: #c4b89f;
+      font-size: 14px;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .link-card:hover .link-arrow {
+      transform: translateX(3px);
+      color: #8b7355;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .link-arrow {
+        color: #5c4d3d;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        flex-direction: column;
+        max-width: 420px;
+      }
+      .sidebar {
+        flex: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="sidebar">
+      <div class="card">
+        <img class="avatar" src="https://0.gravatar.com/avatar/0c9bdb59920172172351787d78f374ab76f5a3f44d3c9eef25f335e0909be61c?size=256&d=mp" alt="Avatar">
+        <h1 class="name">MorCherlf</h1>
+        <p class="bio">Developer<br>Saint Petersburg</p>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="card">
+        <div class="links-section">
+          <div class="section-title">Social / 社交</div>
+          <div class="links">
+            <a class="link-card" href="https://x.com/MorCherlf" target="_blank">
+              <div class="link-icon"><i class="fa-brands fa-x-twitter"></i></div>
+              <div class="link-content">
+                <div class="link-title">X / Twitter</div>
+                <div class="link-desc">@MorCherlf</div>
+              </div>
+              <span class="link-arrow">→</span>
+            </a>
+            <a class="link-card" href="https://bsky.app/profile/morcherlf.com" target="_blank">
+              <div class="link-icon"><i class="fa-brands fa-bluesky"></i></div>
+              <div class="link-content">
+                <div class="link-title">Bluesky</div>
+                <div class="link-desc">@morcherlf.com</div>
+              </div>
+              <span class="link-arrow">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="links-section">
+          <div class="section-title">Creative / 创作</div>
+          <div class="links">
+            <a class="link-card" href="https://github.com/MorCherlf" target="_blank">
+              <div class="link-icon"><i class="fa-brands fa-github"></i></div>
+              <div class="link-content">
+                <div class="link-title">GitHub</div>
+                <div class="link-desc">MorCherlf</div>
+              </div>
+              <span class="link-arrow">→</span>
+            </a>
+            <a class="link-card" href="https://www.youtube.com/@MorCherlf" target="_blank">
+              <div class="link-icon"><i class="fa-brands fa-youtube"></i></div>
+              <div class="link-content">
+                <div class="link-title">YouTube</div>
+                <div class="link-desc">@MorCherlf</div>
+              </div>
+              <span class="link-arrow">→</span>
+            </a>
+            <a class="link-card" href="https://space.bilibili.com/14035556" target="_blank">
+              <div class="link-icon"><i class="fa-brands fa-bilibili"></i></div>
+              <div class="link-content">
+                <div class="link-title">BiliBili</div>
+                <div class="link-desc">MorCherlf</div>
+              </div>
+              <span class="link-arrow">→</span>
+            </a>
+            <a class="link-card" href="https://open.spotify.com/artist/1szeba4Uld5U7vNQT7MhG6" target="_blank">
+              <div class="link-icon"><i class="fa-brands fa-spotify"></i></div>
+              <div class="link-content">
+                <div class="link-title">Spotify</div>
+                <div class="link-desc" data-i18n="spotifyDesc">Artist Profile</div>
+              </div>
+              <span class="link-arrow">→</span>
+            </a>
+            <a class="link-card" href="https://www.last.fm/user/MorCherlf" target="_blank">
+              <div class="link-icon"><i class="fa-brands fa-lastfm"></i></div>
+              <div class="link-content">
+                <div class="link-title">Last.fm</div>
+                <div class="link-desc">MorCherlf</div>
+              </div>
+              <span class="link-arrow">→</span>
+            </a>
+            <a class="link-card" href="https://soundcloud.com/morcherlf" target="_blank">
+              <div class="link-icon"><i class="fa-brands fa-soundcloud"></i></div>
+              <div class="link-content">
+                <div class="link-title">SoundCloud</div>
+                <div class="link-desc">MorCherlf</div>
+              </div>
+              <span class="link-arrow">→</span>
+            </a>
+            <a class="link-card" href="https://www.pixiv.net/users/22526138" target="_blank">
+              <div class="link-icon"><i class="fa-brands fa-pixiv"></i></div>
+              <div class="link-content">
+                <div class="link-title">Pixiv</div>
+                <div class="link-desc">MorCherlf</div>
+              </div>
+              <span class="link-arrow">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="links-section" style="margin-bottom: 0;">
+          <div class="section-title">Contact / 联系</div>
+          <div class="links">
+            <a class="link-card" href="mailto:morcherlfy@outlook.com">
+              <div class="link-icon"><i class="fa-regular fa-envelope"></i></div>
+              <div class="link-content">
+                <div class="link-title">Email</div>
+                <div class="link-desc">morcherlfy@outlook.com</div>
+              </div>
+              <span class="link-arrow">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
