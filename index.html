@@ -1,339 +1,888 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MorCherlf</title>
+  <meta name="theme-color" content="#8487BC">
+  <meta name="description" content="MorCherlf — Developer and creator based in Saint Petersburg.">
+  <title>MorCherlf — Developer</title>
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=DM+Sans:wght@300;400;500&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
+    :root {
+      --lavender: #8487bc;
+      --lavender-deep: #7073a8;
+      --violet: #2c2968;
+      --violet-muted: rgba(44, 41, 104, 0.52);
+      --paper: #f0f0f8;
+      --paper-muted: rgba(240, 240, 248, 0.7);
+      --line: rgba(44, 41, 104, 0.58);
+      --content: 1320px;
+      --gutter: clamp(22px, 4.2vw, 64px);
+      --section-space: clamp(42px, 5.5vw, 82px);
+      --radius: 28px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 40px 20px;
-      background: #f5f0e8;
-      color: #3d3a36;
+      margin: 0;
+      min-width: 320px;
+      background: var(--lavender);
+      color: var(--violet);
+      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
 
-    @media (prefers-color-scheme: dark) {
-      body {
-        background: #2c2419;
-        color: #e8e0d4;
-      }
+    a,
+    button {
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .container {
-      width: 100%;
-      max-width: 900px;
-      display: flex;
-      gap: 40px;
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--paper);
+      outline-offset: 5px;
     }
 
-    .sidebar {
-      flex: 0 0 30%;
-      text-align: center;
-      padding-top: 0;
-      align-self: flex-start;
-      position: sticky;
-      top: 40px;
+    .shell {
+      width: min(100%, var(--content));
+      margin-inline: auto;
+      padding-inline: var(--gutter);
     }
 
-    .main {
-      flex: 1;
-      align-self: flex-start;
+    .site-header {
+      position: relative;
+      z-index: 20;
     }
 
-    .card {
-      background: #faf7f2;
-      border-radius: 4px;
-      padding: 40px 36px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.04);
-      border: 1px solid #e8e2d9;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      .card {
-        background: #382e22;
-        border-color: #4a3f32;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.2), 0 8px 24px rgba(0,0,0,0.15);
-      }
-    }
-
-    .avatar {
-      width: 180px;
-      height: 180px;
-      border-radius: 0;
-      margin-bottom: 20px;
-      border: none;
-    }
-
-    .name {
-      font-size: 24px;
-      font-weight: 600;
-      letter-spacing: -0.3px;
-      margin-bottom: 6px;
-      color: #2c2419;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      .name {
-        color: #e8e0d4;
-      }
-    }
-
-    .bio {
-      font-size: 15px;
-      color: #7a7166;
-      line-height: 1.6;
-      margin-bottom: 24px;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      .bio {
-        color: #a89b8a;
-      }
-    }
-
-    .section-title {
-      font-size: 11px;
-      font-weight: 600;
-      color: #a89b8a;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      margin-bottom: 14px;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      .section-title {
-        color: #7a7166;
-      }
-    }
-
-    .links-section {
-      margin-bottom: 24px;
-    }
-
-    .links {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .link-card {
+    .header-inner {
+      height: 96px;
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 12px 14px;
-      border-radius: 4px;
+      justify-content: flex-end;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(28px, 4vw, 56px);
+    }
+
+    .main-nav a {
+      position: relative;
+      color: var(--violet);
+      font-family: "DM Mono", monospace;
+      font-size: 14px;
       text-decoration: none;
-      color: inherit;
-      transition: background 0.2s ease;
+    }
+
+    .main-nav a::after {
+      position: absolute;
+      right: 0;
+      bottom: -8px;
+      left: 0;
+      height: 1px;
+      background: currentColor;
+      content: "";
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 240ms var(--ease);
+    }
+
+    .main-nav a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .menu-button {
+      width: 46px;
+      height: 46px;
+      display: none;
+      padding: 0;
+      border: 0;
       background: transparent;
+      color: var(--violet);
+      cursor: pointer;
     }
 
-    .link-card:hover {
-      background: rgba(92, 77, 61, 0.06);
+    .menu-button span {
+      width: 30px;
+      height: 2px;
+      display: block;
+      margin: 6px auto;
+      background: currentColor;
+      transition: transform 240ms var(--ease), opacity 180ms ease;
     }
 
-    @media (prefers-color-scheme: dark) {
-      .link-card:hover {
-        background: rgba(212, 201, 184, 0.08);
-      }
-    }
-
-    .link-icon {
-      width: 36px;
-      height: 36px;
-      display: flex;
+    .hero {
+      min-height: 610px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.75fr);
       align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      color: #7a7166;
-      flex-shrink: 0;
+      gap: clamp(40px, 7vw, 110px);
+      padding-block: clamp(68px, 9vw, 122px);
     }
 
-    @media (prefers-color-scheme: dark) {
-      .link-icon {
-        color: #a89b8a;
-      }
-    }
-
-    .link-content {
-      flex: 1;
+    .hero-copy {
       min-width: 0;
     }
 
-    .link-title {
-      font-size: 15px;
-      font-weight: 500;
-      color: #3d3a36;
+    .hero h1 {
+      max-width: 850px;
+      margin: 0;
+      font-family: "Nunito", sans-serif;
+      font-size: clamp(76px, 9.4vw, 150px);
+      font-weight: 900;
+      letter-spacing: -0.075em;
+      line-height: 0.82;
     }
 
-    @media (prefers-color-scheme: dark) {
-      .link-title {
-        color: #e8e0d4;
-      }
+    .role {
+      margin: clamp(30px, 4vw, 52px) 0 0;
+      font-family: "Nunito", sans-serif;
+      font-size: clamp(30px, 3vw, 48px);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+      line-height: 1;
     }
 
-    .link-desc {
-      font-size: 13px;
-      color: #a89b8a;
-      white-space: nowrap;
+    .location {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 22px 0 0;
+      color: var(--violet-muted);
+      font-family: "DM Mono", monospace;
+      font-size: clamp(14px, 1.4vw, 18px);
+    }
+
+    .location svg {
+      width: 21px;
+      flex: 0 0 auto;
+    }
+
+    .portrait-wrap {
+      position: relative;
+      width: min(100%, 400px);
+      justify-self: end;
+    }
+
+    .portrait {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1.08;
+      display: block;
+      border: 0;
+      background: transparent;
+      object-fit: cover;
+      filter: saturate(0.82) contrast(1.03);
+    }
+
+    .directory-section {
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 24px;
+    }
+
+    .directory-section.deep {
+      background: var(--lavender-deep);
+      color: var(--paper);
+    }
+
+    .directory-section.light {
+      background: var(--paper);
+    }
+
+    .directory-inner {
+      display: grid;
+      grid-template-columns: minmax(245px, 0.35fr) minmax(0, 1fr);
+      gap: clamp(34px, 5.5vw, 86px);
+      padding-block: var(--section-space);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .section-symbol {
+      width: 68px;
+      height: 68px;
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 2px solid var(--violet);
+      border-radius: 50%;
+      font-size: 25px;
+    }
+
+    .section-heading h2 {
+      margin: 16px 0 0;
+      font-family: "Nunito", sans-serif;
+      font-size: clamp(23px, 2.1vw, 32px);
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+    }
+
+    .section-content {
+      min-width: 0;
+      border-left: 1px solid var(--line);
+      padding-left: clamp(34px, 4.5vw, 70px);
+    }
+
+    .deep .section-content {
+      border-left-color: rgba(240, 240, 248, 0.46);
+    }
+
+    .link-list {
+      display: grid;
+    }
+
+    .link-row {
+      min-height: 68px;
+      display: grid;
+      grid-template-columns: 42px minmax(130px, 0.7fr) minmax(170px, 1fr) 30px;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid rgba(44, 41, 104, 0.34);
+      color: var(--violet);
+      text-decoration: none;
+      transition: padding 260ms var(--ease), background 260ms ease;
+    }
+
+    .link-row:first-child {
+      border-top: 1px solid rgba(44, 41, 104, 0.34);
+    }
+
+    .link-row:hover {
+      padding-inline: 14px;
+      background: rgba(240, 240, 248, 0.11);
+    }
+
+    .deep .section-symbol {
+      border-color: var(--paper);
+    }
+
+    .deep .link-row {
+      border-color: rgba(240, 240, 248, 0.38);
+      color: var(--paper);
+    }
+
+    .deep .link-row:first-child {
+      border-top-color: rgba(240, 240, 248, 0.38);
+    }
+
+    .deep .link-handle {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .light .link-row:hover {
+      background: rgba(132, 135, 188, 0.12);
+    }
+
+    .platform-icon {
+      width: 32px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .platform-icon.mono {
+      font-family: "Nunito", sans-serif;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: -0.08em;
+    }
+
+    .link-name {
+      font-family: "DM Sans", sans-serif;
+      font-size: 17px;
+      font-weight: 300;
+    }
+
+    .link-handle {
       overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .link-arrow {
-      color: #c4b89f;
+      color: var(--violet-muted);
+      font-family: "DM Mono", monospace;
       font-size: 14px;
-      transition: transform 0.2s ease, color 0.2s ease;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
-    .link-card:hover .link-arrow {
-      transform: translateX(3px);
-      color: #8b7355;
+    .arrow {
+      width: 24px;
+      justify-self: end;
+      transition: transform 240ms var(--ease);
     }
 
-    @media (prefers-color-scheme: dark) {
-      .link-arrow {
-        color: #5c4d3d;
+    .link-row:hover .arrow,
+    .creative-link:hover .arrow {
+      transform: translateX(5px);
+    }
+
+    .creative-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .creative-grid::before {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: clamp(34px, 4.5vw, 70px);
+      height: 1px;
+      background: rgba(44, 41, 104, 0.34);
+      content: "";
+    }
+
+    .creative-link {
+      min-height: 92px;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) 22px;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(44, 41, 104, 0.34);
+      color: var(--violet);
+      text-decoration: none;
+      transition: background 220ms ease, padding 260ms var(--ease);
+    }
+
+    .creative-link:not(:nth-child(4n + 1)) {
+      padding-left: 20px;
+      border-left: 1px solid rgba(44, 41, 104, 0.2);
+    }
+
+    .creative-link:hover {
+      padding-right: 8px;
+      background: rgba(132, 135, 188, 0.12);
+    }
+
+    .creative-link .platform-icon {
+      width: 30px;
+      font-size: 23px;
+    }
+
+    .creative-link .link-name {
+      overflow: hidden;
+      font-family: "DM Mono", monospace;
+      font-size: 14px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .creative-link .arrow {
+      width: 19px;
+    }
+
+    .contact-row {
+      min-height: 82px;
+    }
+
+    .site-footer {
+      background: var(--lavender);
+    }
+
+    .footer-inner {
+      min-height: 118px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      font-family: "DM Mono", monospace;
+      font-size: 13px;
+    }
+
+    .footer-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-note::after {
+      width: 10px;
+      height: 10px;
+      background: var(--violet);
+      content: "";
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 700ms var(--ease), transform 700ms var(--ease);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        min-height: 550px;
+        grid-template-columns: minmax(0, 1.25fr) minmax(270px, 0.75fr);
       }
+
+      .hero h1 {
+        font-size: clamp(66px, 9.2vw, 92px);
+      }
+
+      .directory-inner {
+        grid-template-columns: 220px minmax(0, 1fr);
+      }
+
+      .section-heading {
+        gap: 16px;
+      }
+
+      .section-symbol {
+        width: 54px;
+        height: 54px;
+        font-size: 21px;
+      }
+
+      .section-heading h2 {
+        margin-top: 11px;
+      }
+
+      .creative-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .creative-link:not(:nth-child(4n + 1)) {
+        padding-left: 0;
+        border-left: 0;
+      }
+
+      .creative-link:nth-child(even) {
+        padding-left: 20px;
+        border-left: 1px solid rgba(44, 41, 104, 0.2);
+      }
+
     }
 
     @media (max-width: 700px) {
-      .container {
-        flex-direction: column;
-        max-width: 420px;
+      :root {
+        --gutter: 22px;
+        --radius: 22px;
       }
-      .sidebar {
-        flex: none;
+
+      .header-inner {
+        height: 78px;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .menu-button[aria-expanded="true"] span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+      }
+
+      .menu-button[aria-expanded="true"] span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .menu-button[aria-expanded="true"] span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+      }
+
+      .main-nav {
+        position: absolute;
+        top: 78px;
+        right: var(--gutter);
+        left: var(--gutter);
+        display: grid;
+        gap: 0;
+        border: 1px solid var(--violet);
+        background: var(--paper);
+        box-shadow: 0 16px 40px rgba(44, 41, 104, 0.18);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition: opacity 180ms ease, transform 220ms var(--ease);
+      }
+
+      .main-nav.open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: none;
+      }
+
+      .main-nav a {
+        min-height: 56px;
+        display: flex;
+        align-items: center;
+        padding-inline: 20px;
+        border-bottom: 1px solid rgba(44, 41, 104, 0.2);
+        font-size: 13px;
+      }
+
+      .main-nav a:last-child {
+        border-bottom: 0;
+      }
+
+      .main-nav a::after {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 42px;
+        padding-block: 62px 66px;
+      }
+
+      .hero h1 {
+        max-width: 100%;
+        font-size: clamp(52px, 16.2vw, 72px);
+        letter-spacing: -0.072em;
+        line-height: 0.9;
+      }
+
+      .role {
+        margin-top: 28px;
+        font-size: 32px;
+      }
+
+      .location {
+        margin-top: 18px;
+        font-size: 14px;
+      }
+
+      .portrait-wrap {
+        width: min(86%, 340px);
+        justify-self: start;
+      }
+
+      .portrait {
+        aspect-ratio: 1.18 / 1;
+      }
+
+      .directory-inner {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding-block: 42px;
+      }
+
+      .section-heading {
+        align-items: center;
+        gap: 17px;
+      }
+
+      .section-symbol {
+        width: 56px;
+        height: 56px;
+      }
+
+      .section-heading h2 {
+        margin: 0;
+        font-size: 25px;
+      }
+
+      .section-content {
+        border-left: 0;
+        padding-left: 0;
+      }
+
+      .link-row {
+        min-height: 70px;
+        grid-template-columns: 34px minmax(108px, 0.82fr) minmax(0, 1fr) 25px;
+        gap: 10px;
+      }
+
+      .link-row:hover {
+        padding-inline: 8px;
+      }
+
+      .platform-icon {
+        width: 28px;
+        font-size: 22px;
+      }
+
+      .link-name {
+        font-size: 16px;
+      }
+
+      .link-handle {
+        font-size: 12px;
+      }
+
+      .creative-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .creative-grid::before {
+        left: 0;
+      }
+
+      .creative-link {
+        min-height: 78px;
+        grid-template-columns: 30px minmax(0, 1fr) 18px;
+        gap: 8px;
+      }
+
+      .creative-link:nth-child(even) {
+        padding-left: 14px;
+      }
+
+      .creative-link .link-name {
+        font-size: 12px;
+      }
+
+      .creative-link .arrow {
+        width: 16px;
+      }
+
+      .contact-row {
+        grid-template-columns: 34px minmax(0, 1fr) 25px;
+      }
+
+      .contact-row .link-name {
+        display: none;
+      }
+
+      .contact-row .link-handle {
+        font-size: clamp(11px, 3.2vw, 14px);
+      }
+
+      .footer-inner {
+        min-height: 100px;
+        font-size: 11px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .hero h1 {
+        font-size: 50px;
+      }
+
+      .creative-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .creative-link:nth-child(even) {
+        padding-left: 0;
+        border-left: 0;
+      }
+
+      .creative-link {
+        min-height: 66px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="sidebar">
-      <div class="card">
-        <img class="avatar" src="https://0.gravatar.com/avatar/0c9bdb59920172172351787d78f374ab76f5a3f44d3c9eef25f335e0909be61c?size=256&d=mp" alt="Avatar">
-        <h1 class="name">MorCherlf</h1>
-        <p class="bio">Developer<br>Saint Petersburg</p>
-      </div>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="打开导航菜单">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="main-nav" id="main-navigation" aria-label="主导航">
+        <a href="#social">Social</a>
+        <a href="#creative">Creative</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
+  </header>
 
-    <div class="main">
-      <div class="card">
-        <div class="links-section">
-          <div class="section-title">Social / 社交</div>
-          <div class="links">
-            <a class="link-card" href="https://x.com/MorCherlf" target="_blank">
-              <div class="link-icon"><i class="fa-brands fa-x-twitter"></i></div>
-              <div class="link-content">
-                <div class="link-title">X / Twitter</div>
-                <div class="link-desc">@MorCherlf</div>
-              </div>
-              <span class="link-arrow">→</span>
-            </a>
-            <a class="link-card" href="https://bsky.app/profile/morcherlf.com" target="_blank">
-              <div class="link-icon"><i class="fa-brands fa-bluesky"></i></div>
-              <div class="link-content">
-                <div class="link-title">Bluesky</div>
-                <div class="link-desc">@morcherlf.com</div>
-              </div>
-              <span class="link-arrow">→</span>
-            </a>
-          </div>
+  <main id="top">
+    <section class="shell hero" aria-labelledby="page-title">
+      <div class="hero-copy reveal">
+        <h1 id="page-title">MorCherlf</h1>
+        <p class="role">Developer</p>
+        <p class="location">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          Saint Petersburg
+        </p>
+      </div>
+      <div class="portrait-wrap reveal">
+        <img
+          class="portrait"
+          src="https://0.gravatar.com/avatar/0c9bdb59920172172351787d78f374ab76f5a3f44d3c9eef25f335e0909be61c?size=640&amp;d=mp"
+          alt="MorCherlf 的头像"
+          width="640"
+          height="640"
+        >
+      </div>
+    </section>
+
+    <section class="directory-section deep" id="social" aria-labelledby="social-title">
+      <div class="shell directory-inner">
+        <div class="section-heading reveal">
+          <span class="section-symbol" aria-hidden="true"><i class="fa-regular fa-user"></i></span>
+          <h2 id="social-title">Social / 社交</h2>
         </div>
-
-        <div class="links-section">
-          <div class="section-title">Creative / 创作</div>
-          <div class="links">
-            <a class="link-card" href="https://github.com/MorCherlf" target="_blank">
-              <div class="link-icon"><i class="fa-brands fa-github"></i></div>
-              <div class="link-content">
-                <div class="link-title">GitHub</div>
-                <div class="link-desc">MorCherlf</div>
-              </div>
-              <span class="link-arrow">→</span>
-            </a>
-            <a class="link-card" href="https://www.youtube.com/@MorCherlf" target="_blank">
-              <div class="link-icon"><i class="fa-brands fa-youtube"></i></div>
-              <div class="link-content">
-                <div class="link-title">YouTube</div>
-                <div class="link-desc">@MorCherlf</div>
-              </div>
-              <span class="link-arrow">→</span>
-            </a>
-            <a class="link-card" href="https://space.bilibili.com/14035556" target="_blank">
-              <div class="link-icon"><i class="fa-brands fa-bilibili"></i></div>
-              <div class="link-content">
-                <div class="link-title">BiliBili</div>
-                <div class="link-desc">MorCherlf</div>
-              </div>
-              <span class="link-arrow">→</span>
-            </a>
-            <a class="link-card" href="https://open.spotify.com/artist/1szeba4Uld5U7vNQT7MhG6" target="_blank">
-              <div class="link-icon"><i class="fa-brands fa-spotify"></i></div>
-              <div class="link-content">
-                <div class="link-title">Spotify</div>
-                <div class="link-desc" data-i18n="spotifyDesc">Artist Profile</div>
-              </div>
-              <span class="link-arrow">→</span>
-            </a>
-            <a class="link-card" href="https://www.last.fm/user/MorCherlf" target="_blank">
-              <div class="link-icon"><i class="fa-brands fa-lastfm"></i></div>
-              <div class="link-content">
-                <div class="link-title">Last.fm</div>
-                <div class="link-desc">MorCherlf</div>
-              </div>
-              <span class="link-arrow">→</span>
-            </a>
-            <a class="link-card" href="https://soundcloud.com/morcherlf" target="_blank">
-              <div class="link-icon"><i class="fa-brands fa-soundcloud"></i></div>
-              <div class="link-content">
-                <div class="link-title">SoundCloud</div>
-                <div class="link-desc">MorCherlf</div>
-              </div>
-              <span class="link-arrow">→</span>
-            </a>
-            <a class="link-card" href="https://www.pixiv.net/users/22526138" target="_blank">
-              <div class="link-icon"><i class="fa-brands fa-pixiv"></i></div>
-              <div class="link-content">
-                <div class="link-title">Pixiv</div>
-                <div class="link-desc">MorCherlf</div>
-              </div>
-              <span class="link-arrow">→</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="links-section" style="margin-bottom: 0;">
-          <div class="section-title">Contact / 联系</div>
-          <div class="links">
-            <a class="link-card" href="mailto:morcherlfy@outlook.com">
-              <div class="link-icon"><i class="fa-regular fa-envelope"></i></div>
-              <div class="link-content">
-                <div class="link-title">Email</div>
-                <div class="link-desc">morcherlfy@outlook.com</div>
-              </div>
-              <span class="link-arrow">→</span>
-            </a>
-          </div>
+        <div class="section-content link-list reveal">
+          <a class="link-row" href="https://x.com/MorCherlf" target="_blank" rel="noreferrer">
+            <span class="platform-icon" aria-hidden="true"><i class="fa-brands fa-x-twitter"></i></span>
+            <span class="link-name">X / Twitter</span>
+            <span class="link-handle">@MorCherlf</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="link-row" href="https://bsky.app/profile/morcherlf.com" target="_blank" rel="noreferrer">
+            <span class="platform-icon" aria-hidden="true"><i class="fa-brands fa-bluesky"></i></span>
+            <span class="link-name">Bluesky</span>
+            <span class="link-handle">@morcherlf.com</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
         </div>
       </div>
+    </section>
+
+    <section class="directory-section light" id="creative" aria-labelledby="creative-title">
+      <div class="shell directory-inner">
+        <div class="section-heading reveal">
+          <span class="section-symbol" aria-hidden="true"><i class="fa-solid fa-pen-nib"></i></span>
+          <h2 id="creative-title">Creative / 创作</h2>
+        </div>
+        <div class="section-content creative-grid reveal">
+          <a class="creative-link" href="https://github.com/MorCherlf" target="_blank" rel="noreferrer">
+            <span class="platform-icon" aria-hidden="true"><i class="fa-brands fa-github"></i></span>
+            <span class="link-name">GitHub</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="creative-link" href="https://www.youtube.com/@MorCherlf" target="_blank" rel="noreferrer">
+            <span class="platform-icon" aria-hidden="true"><i class="fa-brands fa-youtube"></i></span>
+            <span class="link-name">YouTube</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="creative-link" href="https://space.bilibili.com/14035556" target="_blank" rel="noreferrer">
+            <span class="platform-icon" aria-hidden="true"><i class="fa-brands fa-bilibili"></i></span>
+            <span class="link-name">BiliBili</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="creative-link" href="https://open.spotify.com/artist/1szeba4Uld5U7vNQT7MhG6" target="_blank" rel="noreferrer">
+            <span class="platform-icon" aria-hidden="true"><i class="fa-brands fa-spotify"></i></span>
+            <span class="link-name">Spotify</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="creative-link" href="https://www.last.fm/user/MorCherlf" target="_blank" rel="noreferrer">
+            <span class="platform-icon" aria-hidden="true"><i class="fa-brands fa-lastfm"></i></span>
+            <span class="link-name">Last.fm</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="creative-link" href="https://soundcloud.com/morcherlf" target="_blank" rel="noreferrer">
+            <span class="platform-icon" aria-hidden="true"><i class="fa-brands fa-soundcloud"></i></span>
+            <span class="link-name">SoundCloud</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="creative-link" href="https://www.pixiv.net/users/22526138" target="_blank" rel="noreferrer">
+            <span class="platform-icon mono" aria-hidden="true">P</span>
+            <span class="link-name">Pixiv</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="directory-section deep" id="contact" aria-labelledby="contact-title">
+      <div class="shell directory-inner">
+        <div class="section-heading reveal">
+          <span class="section-symbol" aria-hidden="true"><i class="fa-regular fa-envelope"></i></span>
+          <h2 id="contact-title">Contact / 联系</h2>
+        </div>
+        <div class="section-content link-list reveal">
+          <a class="link-row contact-row" href="mailto:morcherlfy@outlook.com">
+            <span class="platform-icon" aria-hidden="true"><i class="fa-regular fa-envelope"></i></span>
+            <span class="link-name">Email</span>
+            <span class="link-handle">morcherlfy@outlook.com</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© <span id="year">2026</span> MorCherlf</span>
+      <span class="footer-note">Built with care.</span>
     </div>
-  </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-button");
+    const navigation = document.querySelector(".main-nav");
+
+    const closeMenu = () => {
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "打开导航菜单");
+      navigation.classList.remove("open");
+    };
+
+    menuButton.addEventListener("click", () => {
+      const willOpen = menuButton.getAttribute("aria-expanded") !== "true";
+      menuButton.setAttribute("aria-expanded", String(willOpen));
+      menuButton.setAttribute("aria-label", willOpen ? "关闭导航菜单" : "打开导航菜单");
+      navigation.classList.toggle("open", willOpen);
+    });
+
+    navigation.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 700) closeMenu();
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add("visible"));
+    }
+  </script>
 </body>
 </html>
